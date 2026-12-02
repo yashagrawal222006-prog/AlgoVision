@@ -2332,6 +2332,7 @@ a {
   border: 1px solid var(--border-subtle);
   border-radius: var(--border-radius-lg);
   padding: 1.5rem;
+  min-width: 0;
 }
 
 .card-head {
@@ -2445,20 +2446,26 @@ a {
 }
 
 /* C++ Code Viewer Panel */
-.cpp-code-scroll {
+.cpp-code-scroll,
+.cpp-code-viewport {
+  position: relative;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--border-radius-md);
   padding: 0.75rem 0;
   max-height: 300px;
   overflow-y: auto;
+  overflow-x: auto;
 }
 
-.cpp-code-scroll::-webkit-scrollbar {
+.cpp-code-scroll::-webkit-scrollbar,
+.cpp-code-viewport::-webkit-scrollbar {
   width: 5px;
+  height: 5px;
 }
 
-.cpp-code-scroll::-webkit-scrollbar-thumb {
+.cpp-code-scroll::-webkit-scrollbar-thumb,
+.cpp-code-viewport::-webkit-scrollbar-thumb {
   background: var(--border-subtle);
   border-radius: 4px;
 }

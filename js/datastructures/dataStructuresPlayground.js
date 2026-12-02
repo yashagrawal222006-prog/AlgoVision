@@ -549,8 +549,8 @@ export class DataStructuresPlayground {
       row.classList.add('active');
       if (!first) first = row;
     });
-    // Scroll only the code panel (never the page).
-    if (first && this.codeScroll) {
+    // Scroll only the code panel (never the page), and don't fight manual scroll while playing.
+    if (!this.playing && first && this.codeScroll) {
       const target = first.offsetTop - this.codeScroll.clientHeight / 2 + first.offsetHeight / 2;
       this.codeScroll.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
     }

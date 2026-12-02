@@ -319,7 +319,7 @@ export class GraphVisualizer {
       if (targetRow) {
         targetRow.classList.add('active');
         const viewport = this.cppCodeContainer.parentElement;
-        if (viewport && viewport.scrollHeight > viewport.clientHeight) {
+        if (!this.isPlaying && viewport && viewport.scrollHeight > viewport.clientHeight) {
           const rowTop = targetRow.offsetTop;
           const rowBottom = rowTop + targetRow.offsetHeight;
           if (rowTop < viewport.scrollTop) {
