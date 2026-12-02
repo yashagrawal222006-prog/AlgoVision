@@ -119,7 +119,7 @@
                 <line x1="6" y1="20" x2="6" y2="14"></line>
               </svg>
               <span class="nav-text">Sorting</span>
-              <span class="nav-count">8</span>
+
             </button>
           </li>
           <li class="nav-item">
@@ -129,7 +129,7 @@
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
               <span class="nav-text">Searching</span>
-              <span class="nav-count">5</span>
+
             </button>
           </li>
           <li class="nav-item">
@@ -144,7 +144,7 @@
                 <line x1="18" y1="9" x2="18" y2="15"></line>
               </svg>
               <span class="nav-text">Graph Algorithms</span>
-              <span class="nav-count">7</span>
+
             </button>
           </li>
           <li class="nav-item">
@@ -157,7 +157,7 @@
                 <line x1="12" y1="22.08" x2="12" y2="12"></line>
               </svg>
               <span class="nav-text">Data Structures</span>
-              <span class="nav-count">8</span>
+
             </button>
           </li>
           <li class="nav-item">
@@ -1081,7 +1081,7 @@
 
         <!-- 3. SEARCHING VIEW (Interactive Workspace) -->
         <section id="searching" class="content-view" aria-labelledby="searching-title">
-          
+
           <!-- Top Header & Breadcrumb Info -->
           <div class="section-top-header">
             <div class="section-tag-group">
@@ -1089,13 +1089,15 @@
               <span class="section-version-tag">Interactive Workspace</span>
             </div>
             <h1 id="searching-title" class="view-title">Searching Algorithms</h1>
-            <p class="view-subtitle">Interactive comparison visualizer for element lookup, pointer scans, and interval halving</p>
+            <p class="view-subtitle">Interactive comparison visualizer for element lookup, pointer scans, and interval
+              halving</p>
           </div>
 
           <!-- Algorithm Selector Bar (Tabs + Mobile Dropdown) -->
           <div class="sorting-selector-bar">
             <div class="algo-tabs-list" role="tablist">
-              <button class="algo-tab-btn search-algo-tab-btn active" data-algo="linear" role="tab" aria-selected="true">
+              <button class="algo-tab-btn search-algo-tab-btn active" data-algo="linear" role="tab"
+                aria-selected="true">
                 <span class="tab-indicator"></span>
                 <span>Linear Search</span>
               </button>
@@ -1122,7 +1124,8 @@
                 <span class="algo-info-category" id="searchAlgoCategory">Sequential Search</span>
               </div>
               <p class="algo-info-desc" id="searchAlgoDesc">
-                Sequentially checks each element of the list in order until a match is found or the whole list has been searched.
+                Sequentially checks each element of the list in order until a match is found or the whole list has been
+                searched.
               </p>
             </div>
 
@@ -1202,7 +1205,7 @@
 
           <!-- Interactive Control Toolbar -->
           <div class="sorting-controls-card">
-            
+
             <!-- Row 1: Playback Controls & Speed -->
             <div class="controls-row playback-row">
               <div class="playback-btn-group">
@@ -1276,7 +1279,8 @@
                 </div>
 
                 <!-- Sort Array button if array is unsorted for binary search -->
-                <button id="searchSortArrayBtn" class="btn btn-primary btn-sm" style="display: none;" title="Sort this array for Binary Search">
+                <button id="searchSortArrayBtn" class="btn btn-primary btn-sm" style="display: none;"
+                  title="Sort this array for Binary Search">
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="18" y1="20" x2="18" y2="10"></line>
                     <line x1="12" y1="20" x2="12" y2="4"></line>
@@ -1292,7 +1296,8 @@
               <div class="custom-input-group">
                 <span class="control-label">Custom Array:</span>
                 <div class="input-with-button">
-                  <input type="text" id="searchCustomInput" class="form-text-input" placeholder="e.g. 10, 24, 35, 47, 53, 68, 72, 85, 91" autocomplete="off">
+                  <input type="text" id="searchCustomInput" class="form-text-input"
+                    placeholder="e.g. 10, 24, 35, 47, 53, 68, 72, 85, 91" autocomplete="off">
                   <button id="searchApplyCustomBtn" class="btn btn-secondary btn-sm">Apply</button>
                 </div>
               </div>
@@ -1310,12 +1315,13 @@
             </div>
 
             <!-- Error message container -->
-            <div id="searchCustomInputError" class="custom-input-error search-validation-banner" style="display: none;"></div>
+            <div id="searchCustomInputError" class="custom-input-error search-validation-banner" style="display: none;">
+            </div>
           </div>
 
           <!-- Bottom Columns: Statistics Dashboard & C++ Code Panel -->
           <div class="sorting-details-grid">
-            
+
             <!-- Statistics Dashboard -->
             <div class="sorting-card stats-dashboard-card">
               <div class="card-head">
@@ -1420,29 +1426,35 @@
               <span class="section-version-tag">Interactive Graph Studio</span>
             </div>
             <h1 id="graphs-title" class="view-title">Graph Algorithms</h1>
-            <p class="view-subtitle">Draw interactive networks, test weighted paths, traversals, and spanning trees step-by-step</p>
+            <p class="view-subtitle">Draw interactive networks, test weighted paths, traversals, and spanning trees
+              step-by-step</p>
           </div>
 
           <!-- Algorithm Selection Navigation -->
           <div class="algo-nav-card" role="navigation" aria-label="Graph Algorithm Selection">
             <div class="algo-tabs" role="tablist" id="graphAlgoTabs">
-              <button class="algo-tab-btn graph-algo-tab-btn active" role="tab" aria-selected="true" data-algo="bfs" id="graphTab-bfs">
+              <button class="algo-tab-btn graph-algo-tab-btn active" role="tab" aria-selected="true" data-algo="bfs"
+                id="graphTab-bfs">
                 <span class="tab-indicator"></span>
                 <span class="tab-label">Breadth-First Search</span>
               </button>
-              <button class="algo-tab-btn graph-algo-tab-btn" role="tab" aria-selected="false" data-algo="dfs" id="graphTab-dfs">
+              <button class="algo-tab-btn graph-algo-tab-btn" role="tab" aria-selected="false" data-algo="dfs"
+                id="graphTab-dfs">
                 <span class="tab-indicator"></span>
                 <span class="tab-label">Depth-First Search</span>
               </button>
-              <button class="algo-tab-btn graph-algo-tab-btn" role="tab" aria-selected="false" data-algo="dijkstra" id="graphTab-dijkstra">
+              <button class="algo-tab-btn graph-algo-tab-btn" role="tab" aria-selected="false" data-algo="dijkstra"
+                id="graphTab-dijkstra">
                 <span class="tab-indicator"></span>
                 <span class="tab-label">Dijkstra's Algorithm</span>
               </button>
-              <button class="algo-tab-btn graph-algo-tab-btn" role="tab" aria-selected="false" data-algo="bellman" id="graphTab-bellman">
+              <button class="algo-tab-btn graph-algo-tab-btn" role="tab" aria-selected="false" data-algo="bellman"
+                id="graphTab-bellman">
                 <span class="tab-indicator"></span>
                 <span class="tab-label">Bellman-Ford</span>
               </button>
-              <button class="algo-tab-btn graph-algo-tab-btn" role="tab" aria-selected="false" data-algo="kruskal" id="graphTab-kruskal">
+              <button class="algo-tab-btn graph-algo-tab-btn" role="tab" aria-selected="false" data-algo="kruskal"
+                id="graphTab-kruskal">
                 <span class="tab-indicator"></span>
                 <span class="tab-label">Kruskal's MST</span>
               </button>
@@ -1466,7 +1478,8 @@
               <div>
                 <h2 class="algo-info-name" id="graphAlgoTitle">Breadth-First Search</h2>
                 <p class="algo-info-desc" id="graphAlgoDesc">
-                  Level-order graph traversal exploring all neighboring vertices at current depth before advancing deeper. Uses a FIFO queue.
+                  Level-order graph traversal exploring all neighboring vertices at current depth before advancing
+                  deeper. Uses a FIFO queue.
                 </p>
               </div>
               <div class="complexity-group">
@@ -1488,13 +1501,15 @@
             <div class="graph-editor-toolbar" role="toolbar" aria-label="Graph Canvas Tools">
               <div class="graph-tool-group">
                 <span class="tool-group-label">Canvas Tools:</span>
-                <button class="btn btn-secondary graph-tool-btn" id="toolSelect" title="Select or drag nodes and click edges">
+                <button class="btn btn-secondary graph-tool-btn" id="toolSelect"
+                  title="Select or drag nodes and click edges">
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M3 3l7 18 3-7 7-3L3 3z"></path>
                   </svg>
                   <span>Select / Drag</span>
                 </button>
-                <button class="btn btn-secondary graph-tool-btn active" id="toolAddNode" title="Click canvas to drop a new node">
+                <button class="btn btn-secondary graph-tool-btn active" id="toolAddNode"
+                  title="Click canvas to drop a new node">
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="10"></circle>
                     <line x1="12" y1="8" x2="12" y2="16"></line>
@@ -1502,7 +1517,8 @@
                   </svg>
                   <span>Add Node</span>
                 </button>
-                <button class="btn btn-secondary graph-tool-btn" id="toolAddEdge" title="Click source node then target node to link">
+                <button class="btn btn-secondary graph-tool-btn" id="toolAddEdge"
+                  title="Click source node then target node to link">
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M5 12h14"></path>
                     <path d="M12 5l7 7-7 7"></path>
@@ -1520,18 +1536,22 @@
 
               <div class="graph-tool-group">
                 <span class="tool-group-label">Edge Weight:</span>
-                <input type="number" id="graphEdgeWeightInput" class="graph-weight-input" value="1" step="1" title="Edge weight for new/selected edge" />
-                <button class="btn btn-secondary btn-sm" id="graphApplyWeightBtn" title="Apply weight to selected edge">Set</button>
+                <input type="number" id="graphEdgeWeightInput" class="graph-weight-input" value="1" step="1"
+                  title="Edge weight for new/selected edge" />
+                <button class="btn btn-secondary btn-sm" id="graphApplyWeightBtn"
+                  title="Apply weight to selected edge">Set</button>
               </div>
 
               <div class="graph-tool-group">
-                <button class="btn btn-secondary btn-sm" id="graphDirectedToggle" title="Toggle between Directed and Undirected edges">
+                <button class="btn btn-secondary btn-sm" id="graphDirectedToggle"
+                  title="Toggle between Directed and Undirected edges">
                   Mode: <strong id="graphDirectedLabel">Undirected</strong>
                 </button>
                 <button class="btn btn-secondary btn-sm" id="graphSampleBtn" title="Load sample graph preset">
                   Sample Graph
                 </button>
-                <button class="btn btn-secondary btn-sm btn-outline-danger" id="graphClearBtn" title="Clear all nodes and edges">
+                <button class="btn btn-secondary btn-sm btn-outline-danger" id="graphClearBtn"
+                  title="Clear all nodes and edges">
                   Clear
                 </button>
               </div>
@@ -1541,16 +1561,20 @@
             <div class="graph-canvas-viewport">
               <svg id="graphSvgCanvas" class="graph-svg-canvas" width="100%" height="420" viewBox="0 0 900 420">
                 <defs>
-                  <marker id="arrow-default" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <marker id="arrow-default" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6"
+                    orient="auto-start-reverse">
                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"></path>
                   </marker>
-                  <marker id="arrow-current" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <marker id="arrow-current" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6"
+                    orient="auto-start-reverse">
                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"></path>
                   </marker>
-                  <marker id="arrow-accepted" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <marker id="arrow-accepted" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6"
+                    orient="auto-start-reverse">
                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"></path>
                   </marker>
-                  <marker id="arrow-path" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <marker id="arrow-path" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6"
+                    orient="auto-start-reverse">
                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4"></path>
                   </marker>
                 </defs>
@@ -1610,35 +1634,41 @@
               </div>
 
               <div class="playback-btn-group">
-                <button class="btn btn-secondary btn-icon-only" id="graphPrevBtn" title="Previous Step (Shift + Left)" aria-label="Previous Step" disabled>
+                <button class="btn btn-secondary btn-icon-only" id="graphPrevBtn" title="Previous Step (Shift + Left)"
+                  aria-label="Previous Step" disabled>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <polygon points="19 20 9 12 19 4 19 20"></polygon>
                     <line x1="5" y1="19" x2="5" y2="5"></line>
                   </svg>
                 </button>
-                <button class="btn btn-primary btn-icon-only" id="graphStartBtn" title="Start Visualization" aria-label="Start Visualization">
+                <button class="btn btn-primary btn-icon-only" id="graphStartBtn" title="Start Visualization"
+                  aria-label="Start Visualization">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="graphStartIcon">
                     <polygon points="5 3 19 12 5 21 5 3"></polygon>
                   </svg>
                 </button>
-                <button class="btn btn-secondary btn-icon-only hidden" id="graphPauseBtn" title="Pause Visualization" aria-label="Pause Visualization">
+                <button class="btn btn-secondary btn-icon-only hidden" id="graphPauseBtn" title="Pause Visualization"
+                  aria-label="Pause Visualization">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="6" y="4" width="4" height="16"></rect>
                     <rect x="14" y="4" width="4" height="16"></rect>
                   </svg>
                 </button>
-                <button class="btn btn-primary btn-icon-only hidden" id="graphResumeBtn" title="Resume Playback" aria-label="Resume Playback">
+                <button class="btn btn-primary btn-icon-only hidden" id="graphResumeBtn" title="Resume Playback"
+                  aria-label="Resume Playback">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <polygon points="5 3 19 12 5 21 5 3"></polygon>
                   </svg>
                 </button>
-                <button class="btn btn-secondary btn-icon-only" id="graphNextBtn" title="Next Step (Shift + Right)" aria-label="Next Step" disabled>
+                <button class="btn btn-secondary btn-icon-only" id="graphNextBtn" title="Next Step (Shift + Right)"
+                  aria-label="Next Step" disabled>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <polygon points="5 4 15 12 5 20 5 4"></polygon>
                     <line x1="19" y1="5" x2="19" y2="19"></line>
                   </svg>
                 </button>
-                <button class="btn btn-secondary btn-icon-only" id="graphResetBtn" title="Reset Algorithm State" aria-label="Reset Algorithm State">
+                <button class="btn btn-secondary btn-icon-only" id="graphResetBtn" title="Reset Algorithm State"
+                  aria-label="Reset Algorithm State">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <polyline points="1 4 1 10 7 10"></polyline>
                     <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
@@ -1649,7 +1679,8 @@
               <!-- Speed Slider -->
               <div class="speed-slider-group">
                 <span class="slider-label">Speed:</span>
-                <input type="range" id="graphSpeedSlider" min="1" max="10" value="5" class="speed-slider" aria-label="Playback Speed" />
+                <input type="range" id="graphSpeedSlider" min="1" max="10" value="5" class="speed-slider"
+                  aria-label="Playback Speed" />
                 <span class="speed-indicator" id="graphSpeedVal">1.0x</span>
               </div>
             </div>
@@ -1709,7 +1740,8 @@
               <span class="section-version-tag">Interactive Playground</span>
             </div>
             <h1 id="ds-title" class="view-title">Data Structures</h1>
-            <p class="view-subtitle">Run Stack and Queue operations one execution step at a time, with live pointers and C++ source</p>
+            <p class="view-subtitle">Run Stack and Queue operations one execution step at a time, with live pointers and
+              C++ source</p>
           </div>
 
           <!-- Structure Selector (tabs + mobile dropdown) -->
@@ -1800,10 +1832,14 @@
 
             <!-- Legend -->
             <div class="legend-bar">
-              <div class="legend-item"><span class="legend-dot normal"></span><span class="legend-text">Stored element</span></div>
-              <div class="legend-item"><span class="legend-dot compared"></span><span class="legend-text">Being accessed</span></div>
-              <div class="legend-item"><span class="legend-dot sorted"></span><span class="legend-text">Just inserted</span></div>
-              <div class="legend-item"><span class="legend-dot swapped"></span><span class="legend-text">Being removed</span></div>
+              <div class="legend-item"><span class="legend-dot normal"></span><span class="legend-text">Stored
+                  element</span></div>
+              <div class="legend-item"><span class="legend-dot compared"></span><span class="legend-text">Being
+                  accessed</span></div>
+              <div class="legend-item"><span class="legend-dot sorted"></span><span class="legend-text">Just
+                  inserted</span></div>
+              <div class="legend-item"><span class="legend-dot swapped"></span><span class="legend-text">Being
+                  removed</span></div>
             </div>
           </div>
 
@@ -1828,7 +1864,8 @@
                   maxlength="2" autocomplete="off" placeholder="Unlimited">
                 <button id="dsApplyCapacityBtn" class="btn btn-secondary btn-sm">Apply</button>
               </div>
-              <span class="ds-hint">Leave blank for unlimited, or enter 1–20. Applying capacity resets the current structure.</span>
+              <span class="ds-hint">Leave blank for unlimited, or enter 1–20. Applying capacity resets the current
+                structure.</span>
             </div>
 
             <div id="dsInputError" class="custom-input-error" role="alert" style="display: none;"></div>
@@ -1877,7 +1914,8 @@
                 </label>
                 <div class="control-slider-group">
                   <span class="control-label">Speed:</span>
-                  <input type="range" id="dsSpeedSlider" class="form-range" min="1" max="100" value="55" aria-label="Playback speed">
+                  <input type="range" id="dsSpeedSlider" class="form-range" min="1" max="100" value="55"
+                    aria-label="Playback speed">
                   <span id="dsSpeedLabel" class="slider-badge">1.0x</span>
                 </div>
               </div>
@@ -1934,7 +1972,8 @@
               <span class="section-version-tag">Reference</span>
             </div>
             <h1 id="complexity-title" class="view-title">Complexity Analysis</h1>
-            <p class="view-subtitle">Time and space complexity for every algorithm in AlgoVision, plus a simple Big-O guide</p>
+            <p class="view-subtitle">Time and space complexity for every algorithm in AlgoVision, plus a simple Big-O
+              guide</p>
           </div>
 
           <!-- Big-O explainer -->
@@ -1947,7 +1986,8 @@
             </div>
             <p class="cx-lead">
               Big O notation describes how the work an algorithm does <strong>grows as the input gets bigger</strong>.
-              It ignores exact seconds and focuses on the trend, where <code class="code-badge">N</code> is the number of items.
+              It ignores exact seconds and focuses on the trend, where <code class="code-badge">N</code> is the number
+              of items.
             </p>
             <div class="cx-explain-grid">
               <div class="cx-explain-item">
@@ -1979,7 +2019,8 @@
             <div class="section-card-header">
               <div>
                 <h2 class="section-card-title">Growth Rate Comparison</h2>
-                <p class="section-card-subtitle">Steps needed (vertical) as the input size N grows (horizontal). Click a legend item to show or hide it.</p>
+                <p class="section-card-subtitle">Steps needed (vertical) as the input size N grows (horizontal). Click a
+                  legend item to show or hide it.</p>
               </div>
             </div>
             <div class="cx-legend" id="cxLegend" role="group" aria-label="Toggle growth curves"></div>
@@ -2005,11 +2046,16 @@
               <span class="pill-indicator" id="cxCountPill">0 algorithms</span>
             </div>
             <div class="cx-filter-tabs algo-tabs-list" role="tablist" aria-label="Filter by category" id="cxTabs">
-              <button class="algo-tab-btn active" role="tab" aria-selected="true" data-cx-filter="all"><span class="tab-indicator"></span><span>All</span></button>
-              <button class="algo-tab-btn" role="tab" aria-selected="false" data-cx-filter="sorting"><span class="tab-indicator"></span><span>Sorting</span></button>
-              <button class="algo-tab-btn" role="tab" aria-selected="false" data-cx-filter="searching"><span class="tab-indicator"></span><span>Searching</span></button>
-              <button class="algo-tab-btn" role="tab" aria-selected="false" data-cx-filter="graphs"><span class="tab-indicator"></span><span>Graphs</span></button>
-              <button class="algo-tab-btn" role="tab" aria-selected="false" data-cx-filter="data-structures"><span class="tab-indicator"></span><span>Data Structures</span></button>
+              <button class="algo-tab-btn active" role="tab" aria-selected="true" data-cx-filter="all"><span
+                  class="tab-indicator"></span><span>All</span></button>
+              <button class="algo-tab-btn" role="tab" aria-selected="false" data-cx-filter="sorting"><span
+                  class="tab-indicator"></span><span>Sorting</span></button>
+              <button class="algo-tab-btn" role="tab" aria-selected="false" data-cx-filter="searching"><span
+                  class="tab-indicator"></span><span>Searching</span></button>
+              <button class="algo-tab-btn" role="tab" aria-selected="false" data-cx-filter="graphs"><span
+                  class="tab-indicator"></span><span>Graphs</span></button>
+              <button class="algo-tab-btn" role="tab" aria-selected="false" data-cx-filter="data-structures"><span
+                  class="tab-indicator"></span><span>Data Structures</span></button>
             </div>
             <div class="recent-table-wrapper">
               <table class="recent-table cx-table">
@@ -2028,7 +2074,8 @@
               </table>
             </div>
             <p class="cx-footnote">
-              V = vertices, E = edges. Graph algorithms and stack/queue operations have a single cost that does not depend on the
+              V = vertices, E = edges. Graph algorithms and stack/queue operations have a single cost that does not
+              depend on the
               input order, so it is shown once under "All cases".
             </p>
           </div>
