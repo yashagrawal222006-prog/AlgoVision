@@ -611,12 +611,12 @@ export function generateDijkstraTrace(nodes, edges, isDirected, startNodeId, des
   // Reconstruct path if destNodeId is provided
   let path = [];
   let summary = '';
-  if (destNodeId !== null) {
+  if (destNodeId !== null && distances[destNodeId] !== undefined) {
     if (distances[destNodeId] === Infinity) {
       summary = `No path exists from Node ${startNodeId} to Node ${destNodeId}.`;
     } else {
       let curr = destNodeId;
-      while (curr !== null) {
+      while (curr !== null && curr !== undefined) {
         path.unshift(curr);
         curr = parents[curr];
       }
@@ -701,6 +701,20 @@ export function generateBellmanFordTrace(nodes, edges, isDirected, startNodeId, 
       const v = edge.target;
       const w = edge.weight;
 
+      trace.push(createGraphStep({
+        nodes,
+        edges,
+        distances,
+        parents,
+        iteration: i,
+        currentNode: u,
+        currentEdge: edge,
+        structureType: 'Edge List',
+        explanation: `Pass ${i}: Checking edge (${u} → ${v}) with weight ${w}.`,
+        line: 6,
+        type: 'explore'
+      }));
+
       if (distances[u] !== Infinity && distances[u] + w < distances[v]) {
         const oldDist = distances[v] === Infinity ? '∞' : distances[v];
         distances[v] = distances[u] + w;
@@ -721,21 +735,6 @@ export function generateBellmanFordTrace(nodes, edges, isDirected, startNodeId, 
           type: 'relax'
         }));
       }
-    }
-
-    if (!anyRelaxation) {
-      trace.push(createGraphStep({
-        nodes,
-        edges,
-        distances,
-        parents,
-        iteration: i,
-        structureType: 'Edge List',
-        explanation: `Pass ${i}: No distances changed. Early termination reached!`,
-        line: 9,
-        type: 'pass'
-      }));
-      break;
     }
   }
 

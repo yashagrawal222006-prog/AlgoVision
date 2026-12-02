@@ -129,6 +129,10 @@ export class SearchingVisualizer {
       }
     });
 
+    this.targetInput?.addEventListener('change', () => {
+      this.applyTargetValue();
+    });
+
     // 7. Sort Array Button (Offered when binary search detects unsorted array)
     this.sortArrayBtn?.addEventListener('click', () => {
       this.sortCurrentArray();
@@ -652,6 +656,12 @@ export class SearchingVisualizer {
 
   start() {
     if (this.isPlaying) return;
+    if (this.targetInput && this.targetInput.value !== '') {
+      const inputTarget = Math.round(Number(this.targetInput.value));
+      if (!isNaN(inputTarget) && inputTarget !== this.target) {
+        this.applyTargetValue();
+      }
+    }
     if (this.currentStep >= this.trace.length - 1) {
       this.currentStep = 0;
     }
