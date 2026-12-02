@@ -32,6 +32,9 @@ export class GraphVisualizer {
     // Dragging state
     this.draggedNode = null;
     this.dragOffset = { x: 0, y: 0 };
+    this.hasDragged = false;
+    this.suppressNextClick = false;
+    this.dragStart = { x: 0, y: 0 };
 
     // Execution trace state
     this.trace = [];
@@ -67,8 +70,10 @@ export class GraphVisualizer {
 
     // Graph Settings
     this.directedToggle = document.getElementById('graphDirectedToggle');
+    this.directedLabel = document.getElementById('graphDirectedLabel');
     this.sourceSelect = document.getElementById('graphSourceSelect');
     this.destSelect = document.getElementById('graphDestSelect');
+    this.destLabel = document.getElementById('graphDestLabel');
     this.edgeWeightInput = document.getElementById('graphEdgeWeightInput');
     this.applyWeightBtn = document.getElementById('graphApplyWeightBtn');
 
@@ -78,7 +83,7 @@ export class GraphVisualizer {
 
     // Speed Slider
     this.speedSlider = document.getElementById('graphSpeedSlider');
-    this.speedLabel = document.getElementById('graphSpeedLabel');
+    this.speedLabel = document.getElementById('graphSpeedVal');
 
     // Algorithm Info & Complexities
     this.algoTitle = document.getElementById('graphAlgoTitle');
@@ -86,16 +91,18 @@ export class GraphVisualizer {
     this.algoDesc = document.getElementById('graphAlgoDesc');
     this.timeComplexity = document.getElementById('graphTimeComp');
     this.spaceComplexity = document.getElementById('graphSpaceComp');
+    this.cppAlgoTitle = document.getElementById('graphCppAlgoTitle');
+    this.cppLineIndicator = document.getElementById('graphCppLineIndicator');
 
     // Panels
-    this.statVisitedNodes = document.getElementById('graphStatVisited');
-    this.statTraversalOrder = document.getElementById('graphStatOrder');
-    this.statQueueOrStack = document.getElementById('graphStatStructure');
-    this.statStructureLabel = document.getElementById('graphStructureLabel');
-    this.statDistanceArray = document.getElementById('graphStatDistances');
-    this.statParentArray = document.getElementById('graphStatParents');
-    this.statCurrentEdge = document.getElementById('graphStatCurrentEdge');
-    this.statResultSummary = document.getElementById('graphStatResultSummary');
+    this.statVisitedNodes = document.getElementById('graphTrackVisited');
+    this.statTraversalOrder = document.getElementById('graphTrackOrder');
+    this.statQueueOrStack = document.getElementById('graphTrackDS');
+    this.statStructureLabel = document.getElementById('graphTrackDSLabel');
+    this.statDistanceArray = document.getElementById('graphTrackDist');
+    this.statParentArray = document.getElementById('graphTrackParent');
+    this.statCurrentEdge = document.getElementById('graphTrackEdge');
+    this.statResultSummary = document.getElementById('graphTrackResult');
     this.statStepCounter = document.getElementById('graphStepCounter');
     this.statusBadge = document.getElementById('graphStatusBadge');
     this.errorBanner = document.getElementById('graphErrorBanner');
@@ -150,8 +157,13 @@ export class GraphVisualizer {
     this.modeDeleteBtn?.addEventListener('click', () => this.setEditorMode('delete'));
 
     // 6. Directed / Undirected Toggle
-    this.directedToggle?.addEventListener('change', (e) => {
-      this.isDirected = e.target.checked;
+    this.directedToggle?.addEventListener('click', () => {
+      if (this.currentAlgo === 'kruskal') {
+        this.showError("Kruskal's MST requires an undirected graph.");
+        return;
+      }
+      this.isDirected = !this.isDirected;
+      this.updateDirectedLabel();
       this.renderGraph();
       this.recomputeTrace();
     });
@@ -172,12 +184,12 @@ export class GraphVisualizer {
       this.applySelectedEdgeWeight();
     });
 
-    // 9. Speed Slider
+    // 9. Speed Slider (min=1, max=10, default=5 -> 1.0x)
     this.speedSlider?.addEventListener('input', (e) => {
       const val = parseInt(e.target.value, 10);
-      this.speed = Math.round(950 - (val / 100) * 850);
+      this.speed = Math.round(950 - (val / 10) * 850);
       if (this.speedLabel) {
-        this.speedLabel.textContent = `${(val / 10).toFixed(1)}x`;
+        this.speedLabel.textContent = `${(val / 5).toFixed(1)}x`;
       }
     });
 
@@ -186,17 +198,28 @@ export class GraphVisualizer {
     this.svg.addEventListener('mousemove', (e) => this.handleMouseMove(e));
     window.addEventListener('mouseup', () => this.handleMouseUp());
 
-    // 11. Delete Key shortcut
+    // 11. Delete Key shortcut (only when Graphs view is active)
     window.addEventListener('keydown', (e) => {
+      const graphsView = document.getElementById('graphs');
+      if (!graphsView || !graphsView.classList.contains('active')) return;
       if (e.key === 'Delete' || e.key === 'Backspace') {
-        if (document.activeElement.tagName === 'INPUT') return;
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
         this.deleteSelection();
       }
     });
   }
 
   setEditorMode(mode) {
+    if (mode === 'delete' && (this.selectedNodeId !== null || this.selectedEdgeId !== null)) {
+      this.deleteSelection();
+    }
     this.editorMode = mode;
+    if (mode === 'add-edge') {
+      this.selectedNodeId = null;
+      this.selectedEdgeId = null;
+      this.renderGraph();
+    }
     [this.modeAddNodeBtn, this.modeAddEdgeBtn, this.modeSelectBtn, this.modeDeleteBtn].forEach(btn => {
       if (btn) btn.classList.remove('active');
     });
@@ -207,13 +230,21 @@ export class GraphVisualizer {
     if (mode === 'delete') this.modeDeleteBtn?.classList.add('active');
   }
 
+  updateDirectedLabel() {
+    if (this.directedLabel) {
+      this.directedLabel.textContent = this.isDirected ? 'Directed' : 'Undirected';
+    }
+  }
+
   setAlgorithm(algoKey) {
     if (!GRAPH_ALGORITHM_INFO[algoKey]) return;
     this.pause();
     this.currentAlgo = algoKey;
 
     this.algoTabs.forEach(tab => {
-      tab.classList.toggle('active', tab.getAttribute('data-algo') === algoKey);
+      const isSelected = tab.getAttribute('data-algo') === algoKey;
+      tab.classList.toggle('active', isSelected);
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
     });
 
     if (this.algoDropdown) {
@@ -221,9 +252,9 @@ export class GraphVisualizer {
     }
 
     // Force undirected for Kruskal if needed
-    if (algoKey === 'kruskal' && this.directedToggle) {
-      this.directedToggle.checked = false;
+    if (algoKey === 'kruskal') {
       this.isDirected = false;
+      this.updateDirectedLabel();
     }
 
     this.updateAlgorithmMeta(algoKey);
@@ -239,12 +270,14 @@ export class GraphVisualizer {
     if (this.algoDesc) this.algoDesc.textContent = info.description;
     if (this.timeComplexity) this.timeComplexity.textContent = info.complexities.time;
     if (this.spaceComplexity) this.spaceComplexity.textContent = info.complexities.space;
+    if (this.cppAlgoTitle) this.cppAlgoTitle.textContent = `${info.name} Implementation`;
 
     // Show/hide source/dest pickers depending on algo
-    const srcGroup = document.getElementById('graphSourceGroup');
-    const destGroup = document.getElementById('graphDestGroup');
-    if (srcGroup) srcGroup.style.display = info.requiresSource ? 'flex' : 'none';
-    if (destGroup) destGroup.style.display = info.requiresDestination ? 'flex' : 'none';
+    const srcLabel = document.querySelector('label[for="graphSourceSelect"]');
+    if (srcLabel) srcLabel.style.display = info.requiresSource ? '' : 'none';
+    if (this.sourceSelect) this.sourceSelect.style.display = info.requiresSource ? '' : 'none';
+    if (this.destLabel) this.destLabel.style.display = info.requiresDestination ? '' : 'none';
+    if (this.destSelect) this.destSelect.style.display = info.requiresDestination ? '' : 'none';
 
     this.renderCppCode(info.cppCode);
   }
@@ -274,6 +307,9 @@ export class GraphVisualizer {
   }
 
   highlightCppLine(lineNumber) {
+    if (this.cppLineIndicator) {
+      this.cppLineIndicator.textContent = lineNumber ? `Line ${lineNumber}` : 'Line -';
+    }
     if (!this.cppCodeContainer) return;
     const prevActive = this.cppCodeContainer.querySelectorAll('.cpp-line-row.active');
     prevActive.forEach(el => el.classList.remove('active'));
@@ -282,7 +318,16 @@ export class GraphVisualizer {
       const targetRow = this.cppCodeContainer.querySelector(`.cpp-line-row[data-line="${lineNumber}"]`);
       if (targetRow) {
         targetRow.classList.add('active');
-        targetRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        const viewport = this.cppCodeContainer.parentElement;
+        if (viewport && viewport.scrollHeight > viewport.clientHeight) {
+          const rowTop = targetRow.offsetTop;
+          const rowBottom = rowTop + targetRow.offsetHeight;
+          if (rowTop < viewport.scrollTop) {
+            viewport.scrollTop = rowTop;
+          } else if (rowBottom > viewport.scrollTop + viewport.clientHeight) {
+            viewport.scrollTop = rowBottom - viewport.clientHeight;
+          }
+        }
       }
     }
   }
@@ -342,7 +387,7 @@ export class GraphVisualizer {
       this.isDirected = false;
     }
 
-    if (this.directedToggle) this.directedToggle.checked = this.isDirected;
+    this.updateDirectedLabel();
     this.sourceNode = 0;
     this.destNode = 5;
     this.selectedNodeId = null;
@@ -406,15 +451,31 @@ export class GraphVisualizer {
     }
   }
 
+  getSvgCoordinates(e) {
+    const rect = this.svg.getBoundingClientRect();
+    const vb = this.svg.viewBox?.baseVal;
+    const vbWidth = vb && vb.width ? vb.width : (rect.width || 900);
+    const vbHeight = vb && vb.height ? vb.height : (rect.height || 420);
+    const scaleX = rect.width ? vbWidth / rect.width : 1;
+    const scaleY = rect.height ? vbHeight / rect.height : 1;
+    return {
+      x: Math.round((e.clientX - rect.left) * scaleX),
+      y: Math.round((e.clientY - rect.top) * scaleY),
+      vbWidth,
+      vbHeight
+    };
+  }
+
   handleCanvasClick(e) {
     if (e.target !== this.svg) return; // Node or edge clicked separately
 
     if (this.editorMode === 'add-node') {
-      const rect = this.svg.getBoundingClientRect();
-      const x = Math.round(e.clientX - rect.left);
-      const y = Math.round(e.clientY - rect.top);
+      const { x, y } = this.getSvgCoordinates(e);
 
-      const id = this.nextNodeId++;
+      const usedIds = new Set(this.nodes.map(n => n.id));
+      let id = 0;
+      while (usedIds.has(id)) id++;
+      this.nextNodeId = Math.max(this.nextNodeId, id + 1);
       this.nodes.push({ id, x, y, label: String(id) });
       this.updateNodeSelects();
       this.renderGraph();
@@ -429,6 +490,10 @@ export class GraphVisualizer {
 
   handleNodeClick(nodeId, e) {
     e.stopPropagation();
+    if (this.suppressNextClick) {
+      this.suppressNextClick = false;
+      return;
+    }
 
     if (this.editorMode === 'delete') {
       this.deleteNode(nodeId);
@@ -440,7 +505,8 @@ export class GraphVisualizer {
         this.selectedNodeId = nodeId;
       } else if (this.selectedNodeId !== nodeId) {
         // Create edge from selectedNodeId to nodeId
-        this.addEdge(this.selectedNodeId, nodeId, 1);
+        const w = this.edgeWeightInput ? Number(this.edgeWeightInput.value) : 1;
+        this.addEdge(this.selectedNodeId, nodeId, isNaN(w) ? 1 : w);
         this.selectedNodeId = null;
       } else {
         this.selectedNodeId = null;
@@ -475,22 +541,32 @@ export class GraphVisualizer {
 
   handleNodeMouseDown(nodeId, e) {
     e.stopPropagation();
+    if (this.editorMode === 'add-edge' || this.editorMode === 'delete') return;
     const node = this.nodes.find(n => n.id === nodeId);
     if (!node) return;
 
     this.draggedNode = node;
-    const rect = this.svg.getBoundingClientRect();
+    this.hasDragged = false;
+    const coords = this.getSvgCoordinates(e);
+    this.dragStart = { x: coords.x, y: coords.y };
     this.dragOffset = {
-      x: (e.clientX - rect.left) - node.x,
-      y: (e.clientY - rect.top) - node.y
+      x: coords.x - node.x,
+      y: coords.y - node.y
     };
   }
 
   handleMouseMove(e) {
     if (!this.draggedNode) return;
-    const rect = this.svg.getBoundingClientRect();
-    const x = Math.max(25, Math.min(rect.width - 25, (e.clientX - rect.left) - this.dragOffset.x));
-    const y = Math.max(25, Math.min(rect.height - 25, (e.clientY - rect.top) - this.dragOffset.y));
+    const coords = this.getSvgCoordinates(e);
+    if (!this.hasDragged) {
+      const dx = coords.x - this.dragStart.x;
+      const dy = coords.y - this.dragStart.y;
+      if (Math.hypot(dx, dy) < 3) return;
+      this.hasDragged = true;
+    }
+
+    const x = Math.max(25, Math.min(coords.vbWidth - 25, coords.x - this.dragOffset.x));
+    const y = Math.max(25, Math.min(coords.vbHeight - 25, coords.y - this.dragOffset.y));
 
     this.draggedNode.x = Math.round(x);
     this.draggedNode.y = Math.round(y);
@@ -499,8 +575,13 @@ export class GraphVisualizer {
 
   handleMouseUp() {
     if (this.draggedNode) {
+      const didDrag = this.hasDragged;
       this.draggedNode = null;
-      this.recomputeTrace();
+      this.hasDragged = false;
+      if (didDrag) {
+        this.suppressNextClick = true;
+        this.recomputeTrace();
+      }
     }
   }
 
@@ -558,13 +639,15 @@ export class GraphVisualizer {
   showError(msg) {
     if (this.errorBanner) {
       this.errorBanner.textContent = msg;
-      this.errorBanner.style.display = 'block';
+      this.errorBanner.classList.remove('hidden');
+      this.errorBanner.style.display = 'flex';
     }
   }
 
   clearError() {
     if (this.errorBanner) {
       this.errorBanner.textContent = '';
+      this.errorBanner.classList.add('hidden');
       this.errorBanner.style.display = 'none';
     }
   }
@@ -663,11 +746,11 @@ export class GraphVisualizer {
     this.svg.appendChild(defs);
 
     const edgesGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    edgesGroup.className.baseVal = 'graph-edges-layer';
+    edgesGroup.setAttribute('class', 'graph-edges-layer');
     this.svg.appendChild(edgesGroup);
 
     const nodesGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    nodesGroup.className.baseVal = 'graph-nodes-layer';
+    nodesGroup.setAttribute('class', 'graph-nodes-layer');
     this.svg.appendChild(nodesGroup);
 
     // Active visual sets from step
@@ -689,7 +772,6 @@ export class GraphVisualizer {
       if (!u || !v) return;
 
       const edgeGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      edgeGroup.className.baseVal = 'graph-edge-item';
       edgeGroup.addEventListener('click', (e) => this.handleEdgeClick(edge.id, e));
 
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
@@ -699,7 +781,7 @@ export class GraphVisualizer {
       line.setAttribute('y2', v.y);
 
       // Determine Edge Styling
-      let edgeClass = 'edge-line';
+      let edgeGroupClass = 'graph-edge-group';
       let markerId = 'arrow-default';
 
       const isCurrent = currentEdge &&
@@ -714,18 +796,19 @@ export class GraphVisualizer {
       });
 
       if (acceptedEdgeSet.has(edge.id) || isPathEdge) {
-        edgeClass += ' edge-accepted';
+        edgeGroupClass += ' edge-accepted';
         markerId = 'arrow-path';
       } else if (rejectedEdgeSet.has(edge.id)) {
-        edgeClass += ' edge-rejected';
+        edgeGroupClass += ' edge-rejected';
       } else if (isCurrent) {
-        edgeClass += ' edge-current';
+        edgeGroupClass += ' edge-current';
         markerId = 'arrow-active';
       } else if (this.selectedEdgeId === edge.id) {
-        edgeClass += ' edge-selected';
+        edgeGroupClass += ' edge-selected';
       }
 
-      line.setAttribute('class', edgeClass);
+      edgeGroup.setAttribute('class', edgeGroupClass);
+      line.setAttribute('class', 'graph-edge-line');
       if (this.isDirected) {
         line.setAttribute('marker-end', `url(#${markerId})`);
       }
@@ -742,12 +825,12 @@ export class GraphVisualizer {
       labelBg.setAttribute('width', 22);
       labelBg.setAttribute('height', 16);
       labelBg.setAttribute('rx', 3);
-      labelBg.setAttribute('class', 'edge-weight-bg');
+      labelBg.setAttribute('class', 'edge-weight-rect');
       edgeGroup.appendChild(labelBg);
 
       const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       text.setAttribute('x', midX);
-      text.setAttribute('y', midY + 3);
+      text.setAttribute('y', midY);
       text.setAttribute('text-anchor', 'middle');
       text.setAttribute('class', 'edge-weight-text');
       text.textContent = edge.weight;
@@ -760,7 +843,6 @@ export class GraphVisualizer {
     this.nodes.forEach(node => {
       const nodeGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       nodeGroup.setAttribute('transform', `translate(${node.x}, ${node.y})`);
-      nodeGroup.className.baseVal = 'graph-node-item';
 
       nodeGroup.addEventListener('click', (e) => this.handleNodeClick(node.id, e));
       nodeGroup.addEventListener('mousedown', (e) => this.handleNodeMouseDown(node.id, e));
@@ -769,27 +851,27 @@ export class GraphVisualizer {
       const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       circle.setAttribute('r', 18);
 
-      let circleClass = 'node-circle';
+      let nodeGroupClass = 'graph-node-group';
       if (pathNodes.includes(node.id)) {
-        circleClass += ' node-path';
+        nodeGroupClass += ' node-in-path';
       } else if (node.id === currentNode) {
-        circleClass += ' node-current';
+        nodeGroupClass += ' node-current';
       } else if (visitedSet.has(node.id)) {
-        circleClass += ' node-visited';
+        nodeGroupClass += ' node-visited';
       } else if (this.selectedNodeId === node.id) {
-        circleClass += ' node-selected';
+        nodeGroupClass += ' node-selected';
       } else if (node.id === this.sourceNode) {
-        circleClass += ' node-source';
+        nodeGroupClass += ' node-source';
       }
 
-      circle.setAttribute('class', circleClass);
+      nodeGroup.setAttribute('class', nodeGroupClass);
+      circle.setAttribute('class', 'graph-node-circle');
       nodeGroup.appendChild(circle);
 
       // Node Text Label
       const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       text.setAttribute('text-anchor', 'middle');
-      text.setAttribute('dy', 5);
-      text.setAttribute('class', 'node-label');
+      text.setAttribute('class', 'graph-node-label');
       text.textContent = node.label || node.id;
       nodeGroup.appendChild(text);
 
@@ -798,8 +880,8 @@ export class GraphVisualizer {
         const d = step.distances[node.id];
         const distBadge = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         distBadge.setAttribute('text-anchor', 'middle');
-        distBadge.setAttribute('y', -24);
-        distBadge.setAttribute('class', 'node-dist-badge');
+        distBadge.setAttribute('y', -26);
+        distBadge.setAttribute('class', 'graph-node-dist-badge');
         distBadge.textContent = d === Infinity ? '∞' : d;
         nodeGroup.appendChild(distBadge);
       }
@@ -900,15 +982,24 @@ export class GraphVisualizer {
     const isAtEnd = this.currentStep >= this.trace.length - 1;
 
     if (this.startBtn) {
-      this.startBtn.style.display = (!this.isPlaying && (isAtStart || isAtEnd)) ? 'inline-flex' : 'none';
+      const showStart = (!this.isPlaying && (isAtStart || isAtEnd));
+      this.startBtn.classList.toggle('hidden', !showStart);
+      this.startBtn.style.display = showStart ? 'inline-flex' : 'none';
       const labelSpan = this.startBtn.querySelector('span');
       if (labelSpan) {
         labelSpan.textContent = isAtEnd ? 'Restart' : 'Start';
       }
     }
 
-    if (this.pauseBtn) this.pauseBtn.style.display = this.isPlaying ? 'inline-flex' : 'none';
-    if (this.resumeBtn) this.resumeBtn.style.display = (!this.isPlaying && !isAtStart && !isAtEnd) ? 'inline-flex' : 'none';
+    if (this.pauseBtn) {
+      this.pauseBtn.classList.toggle('hidden', !this.isPlaying);
+      this.pauseBtn.style.display = this.isPlaying ? 'inline-flex' : 'none';
+    }
+    if (this.resumeBtn) {
+      const showResume = (!this.isPlaying && !isAtStart && !isAtEnd);
+      this.resumeBtn.classList.toggle('hidden', !showResume);
+      this.resumeBtn.style.display = showResume ? 'inline-flex' : 'none';
+    }
 
     if (this.prevBtn) this.prevBtn.disabled = this.isPlaying || isAtStart;
     if (this.nextBtn) this.nextBtn.disabled = this.isPlaying || isAtEnd;

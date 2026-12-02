@@ -233,7 +233,16 @@ export class SortingVisualizer {
       const targetRow = this.cppCodeContainer.querySelector(`.cpp-line-row[data-line="${lineNumber}"]`);
       if (targetRow) {
         targetRow.classList.add('active');
-        targetRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        const viewport = this.cppCodeContainer.parentElement;
+        if (viewport && viewport.scrollHeight > viewport.clientHeight) {
+          const rowTop = targetRow.offsetTop;
+          const rowBottom = rowTop + targetRow.offsetHeight;
+          if (rowTop < viewport.scrollTop) {
+            viewport.scrollTop = rowTop;
+          } else if (rowBottom > viewport.scrollTop + viewport.clientHeight) {
+            viewport.scrollTop = rowBottom - viewport.clientHeight;
+          }
+        }
       }
     }
   }

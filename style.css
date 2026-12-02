@@ -750,6 +750,16 @@ a {
   height: 16px;
 }
 
+.btn-icon-only {
+  padding: 0.55rem 0.75rem;
+}
+
+.btn-icon-only svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
 .btn-primary {
   background: linear-gradient(135deg, var(--accent-purple), #7c3aed);
   color: #ffffff;
