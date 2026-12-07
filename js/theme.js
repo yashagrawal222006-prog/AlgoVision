@@ -3,7 +3,7 @@
  * Manages Dark/Light mode, LocalStorage persistence, and UI synchronization.
  */
 
-const THEME_STORAGE_KEY = 'algovision_theme';
+const THEME_STORAGE_KEY = 'algovision_theme_v2';
 
 export class ThemeManager {
   constructor() {
@@ -12,15 +12,14 @@ export class ThemeManager {
   }
 
   /**
-   * Determine the initial theme from LocalStorage or system preference.
+   * Determine the initial theme from LocalStorage or default to notebook light.
    */
   getInitialTheme() {
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
     if (savedTheme === 'light' || savedTheme === 'dark') {
       return savedTheme;
     }
-    // Default to dark theme as per design specification
-    return 'dark';
+    return 'light';
   }
 
   /**
