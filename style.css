@@ -8,53 +8,53 @@
    1. CSS Custom Properties / Theme Variables
    -------------------------------------------------------------------------- */
 :root {
-  /* Color Palette - Dark Theme (Default) */
-  --bg-primary: #090d16;
-  --bg-secondary: #0f1523;
-  --bg-surface: #141c2e;
-  --bg-surface-elevated: #192338;
-  --bg-card: #131b2e;
-  --bg-card-hover: #19253e;
-  --bg-input: #0c1220;
+  /* Color Palette - Deep Dark & Warm Parchment Theme */
+  --bg-primary: #0b0a09;
+  --bg-secondary: #0f0e0c;
+  --bg-surface: #141311;
+  --bg-surface-elevated: #1a1815;
+  --bg-card: rgba(20, 19, 17, 0.95);
+  --bg-card-hover: #1b1916;
+  --bg-input: #0e0d0b;
 
-  /* Accent Colors */
-  --accent-purple: #8b5cf6;
-  --accent-purple-light: #a78bfa;
-  --accent-purple-glow: rgba(139, 92, 246, 0.22);
-  --accent-purple-subtle: rgba(139, 92, 246, 0.12);
+  /* Accent Colors (Warm Parchment / Sand / Sage) */
+  --accent-purple: #d9c3a3;
+  --accent-purple-light: #e8d8bf;
+  --accent-purple-glow: rgba(217, 195, 163, 0.16);
+  --accent-purple-subtle: rgba(217, 195, 163, 0.10);
 
-  --accent-cyan: #06b6d4;
-  --accent-cyan-light: #22d3ee;
-  --accent-cyan-glow: rgba(6, 182, 212, 0.22);
-  --accent-cyan-subtle: rgba(6, 182, 212, 0.12);
+  --accent-cyan: #d9c3a3;
+  --accent-cyan-light: #e8d8bf;
+  --accent-cyan-glow: rgba(217, 195, 163, 0.16);
+  --accent-cyan-subtle: rgba(217, 195, 163, 0.10);
 
-  --accent-blue: #3b82f6;
-  --accent-blue-light: #60a5fa;
-  --accent-blue-glow: rgba(59, 130, 246, 0.22);
-  --accent-blue-subtle: rgba(59, 130, 246, 0.12);
+  --accent-blue: #7fb58e;
+  --accent-blue-light: #94c7a2;
+  --accent-blue-glow: rgba(127, 181, 142, 0.16);
+  --accent-blue-subtle: rgba(127, 181, 142, 0.10);
 
-  --accent-emerald: #10b981;
-  --accent-emerald-subtle: rgba(16, 185, 129, 0.12);
+  --accent-emerald: #7fb58e;
+  --accent-emerald-subtle: rgba(127, 181, 142, 0.12);
 
-  --accent-amber: #f59e0b;
-  --accent-amber-subtle: rgba(245, 158, 11, 0.12);
+  --accent-amber: #d9c3a3;
+  --accent-amber-subtle: rgba(217, 195, 163, 0.12);
 
   /* Typography Colors */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-inverse: #090d16;
+  --text-primary: #f5f0e4;
+  --text-secondary: #a39b8e;
+  --text-muted: #70695e;
+  --text-inverse: #0b0a09;
 
   /* Borders & Dividers */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.14);
-  --border-focus: rgba(139, 92, 246, 0.5);
+  --border-subtle: #24211d;
+  --border-medium: #332e28;
+  --border-focus: rgba(217, 195, 163, 0.45);
 
   /* Shadows */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.55);
-  --shadow-glow: 0 0 25px -4px var(--accent-purple-glow);
+  --shadow-glow: none;
 
   /* Layout Dimensions */
   --sidebar-width: 260px;
@@ -4331,4 +4331,147 @@ a {
   background-color: rgba(229, 171, 60, 0.14);
   border-left: 3px solid #d99b26;
   color: var(--text-primary);
+}
+
+/* ==========================================================================
+   DEEP DARK & WARM PARCHMENT THEME ([data-theme="dark"])
+   ========================================================================== */
+[data-theme="dark"] body,
+[data-theme="dark"] .app-layout {
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(to right, rgba(255, 248, 232, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 248, 232, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-theme="dark"] .sidebar {
+  background-color: #0e0d0b;
+  border-right: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .top-header {
+  background-color: rgba(11, 10, 9, 0.90);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .hero-card {
+  background: rgba(20, 19, 17, 0.96);
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .logo-mark {
+  background: #f5f0e4;
+  color: #0b0a09;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .logo-text {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+[data-theme="dark"] .gradient-text {
+  background: none;
+  -webkit-text-fill-color: #d9c3a3;
+  color: #d9c3a3;
+  font-style: italic;
+}
+
+[data-theme="dark"] .nav-link.active {
+  background-color: rgba(217, 195, 163, 0.11);
+  color: #e8d8bf;
+  border: 1px solid rgba(217, 195, 163, 0.24);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: #f5f0e4;
+  color: #0b0a09;
+  border: 1px solid #f5f0e4;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: #d9c3a3;
+  border-color: #d9c3a3;
+  color: #0b0a09;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .btn-secondary {
+  background-color: #171512;
+  color: #f5f0e4;
+  border: 1px solid var(--border-medium);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background-color: #201d19;
+  border-color: #d9c3a3;
+}
+
+[data-theme="dark"] .algo-tab-btn.active,
+[data-theme="dark"] .graph-tool-btn.active {
+  background-color: #d9c3a3;
+  color: #0b0a09;
+  border-color: #d9c3a3;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .bars-canvas,
+[data-theme="dark"] .graph-canvas-viewport,
+[data-theme="dark"] .ds-canvas {
+  background-color: rgba(11, 10, 9, 0.75);
+  background-image:
+    linear-gradient(to right, rgba(255, 248, 232, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 248, 232, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .bar-normal,
+[data-theme="dark"] .search-bar-pillar:not(.bar-compared):not(.bar-swapped):not(.bar-sorted):not(.bar-found):not(.bar-eliminated) {
+  background: #7d7569;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .bar-compared {
+  background: #d9c3a3;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .bar-swapped,
+[data-theme="dark"] .bar-pivot {
+  background: #c95448;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .bar-sorted {
+  background: #7fb58e;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .hero-bars-preview .preview-bar.bar-1,
+[data-theme="dark"] .hero-bars-preview .preview-bar.bar-3,
+[data-theme="dark"] .hero-bars-preview .preview-bar.bar-7 {
+  background: #7d7569;
+}
+
+[data-theme="dark"] .hero-bars-preview .preview-bar.bar-2,
+[data-theme="dark"] .hero-bars-preview .preview-bar.bar-5 {
+  background: #d9c3a3;
+}
+
+[data-theme="dark"] .hero-bars-preview .preview-bar.bar-4,
+[data-theme="dark"] .hero-bars-preview .preview-bar.bar-6 {
+  background: #7fb58e;
+}
+
+[data-theme="dark"] .cpp-line-row.active {
+  background-color: rgba(217, 195, 163, 0.14);
+  border-left-color: #d9c3a3;
+}
+
+[data-theme="dark"] .step-explanation-banner,
+[data-theme="dark"] .viz-step-explanation {
+  background-color: rgba(217, 195, 163, 0.09);
+  border-left: 3px solid #d9c3a3;
 }
